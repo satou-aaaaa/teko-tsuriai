@@ -75,6 +75,7 @@ function bruteMin(p) {
   check("ヒントで答えのおもりを1こ動かせなくすると、残りはちょうど1こ少ない", hintBad.length === 0, hintBad.slice(0, 5).join(","));
   check("同じ種からは、いつも同じ問題ができる", same.length === 0, same.slice(0, 3).join(","));
   check("いちばん少ない数がかたよらない（どの種類も2通り以上）", Object.values(dist).every((d) => Object.keys(d).length >= 2), JSON.stringify(dist));
+  check("今日の3問目（両うで）は、いちばん少ないおもりが3こ以上（2026-12-22 おもしろさの見直し：2こで解ける問題が77%あり、簡単すぎた）", T.SIZES[2].min[0] >= 3 && Object.keys(dist[T.SIZES[2].name]).every((d) => +d >= 3) && (dist[T.SIZES[2].name][4] || 0) > 0, JSON.stringify(dist[T.SIZES[2].name])); // 4こ必要な盤も出る（3こばかりにならない）
 }
 
 const html = readFileSync(path.join(root, "index.html"), "utf8");
